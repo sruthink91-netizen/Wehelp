@@ -12,7 +12,8 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - run: unzip "wehelp_expo_supabase*.zip" && cd wehelp-fullstack/mobile && npm install --legacy-peer-deps
+      - run: unzip -o "wehelp_expo_supabase*.zip" && cd wehelp-fullstack/mobile && npm install --legacy-peer-deps
+      - run: node -e 'const fs=require("fs"),p="wehelp-fullstack/mobile/app.json",j=JSON.parse(fs.readFileSync(p));j.expo.splash={backgroundColor:"#16A34A"};fs.writeFileSync(p,JSON.stringify(j,null,2))'
       - run: cd wehelp-fullstack/mobile && npx expo prebuild --platform android --non-interactive
       - run: cd wehelp-fullstack/mobile/android && ./gradlew assembleRelease
       - uses: actions/upload-artifact@v4
